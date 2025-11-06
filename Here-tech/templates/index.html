@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locate Me</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <h1>Locate Me</h1>
+
+    <!-- Search Bar -->
+    <div>
+        <input type="text" id="location-input" placeholder="Enter a location (e.g., New York)" />
+        <button id="search-btn">Search Location</button>
+    </div>
+    <p id="status"></p>
+
+    <!-- Locate / Reset Buttons -->
+    <div>
+        <button id="locate-btn">Locate Me</button>
+        <button id="reset-btn">Reset</button>
+    </div>
+
+    <!-- Map container -->
+    <div id="map"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const status = document.getElementById('status');
+            if (typeof L === 'undefined') {
+                status.textContent = 'Leaflet is not loaded. Check your internet connection.';
+                console.error('Leaflet (L) is undefined');
+                return;
+            }
+
+            // Initialize the map after DOM is ready
+            const map = L.map('map').setView([0, 0], 2);
+
+            const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 20,
+                attribution: '© OpenStreetMap contributors'
+            });
+
+            tiles.addTo(map);
+
+            // Tile load/error handlers for feedback
+            tiles.on('load', () => {
+                status.textContent = '';
+                // Fix rendering issues if the map container size changed
+                setTimeout(() => map.invalidateSize(), 200);
+            });
+            tiles.on('tileerror', () => {
+                status.textContent = 'Some map tiles failed to load.';
+            });
+
+            let currentMarker = null;
+
+            function placeMarker(lat, lon, popupHtml) {
+                if (currentMarker) {
+                    map.removeLayer(currentMarker);
+                }
+                currentMarker = L.marker([lat, lon]).addTo(map);
+                if (popupHtml) currentMarker.bindPopup(popupHtml).openPopup();
+            }
+
+            // Ensure map renders correctly when the page/display changes
+            setTimeout(() => map.invalidateSize(), 300);
+
+            // Search button
+            const searchBtn = document.getElementById('search-btn');
+            if (searchBtn) {
+                searchBtn.addEventListener('click', async () => {
+                    const location = document.getElementById('location-input').value.trim();
+                    if (!location) {
+                        status.textContent = 'Please enter a location.';
+                        return;
+                    }
+                    status.textContent = 'Searching...';
+                    try {
+                        const resp = await fetch('/get_location', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ location })
+                        });
+                        const data = await resp.json();
+                        if (!resp.ok) {
+                            status.textContent = data.error || 'Server returned an error';
+                            return;
+                        }
+                        const { latitude, longitude, display_name } = data;
+                        if (latitude == null || longitude == null) {
+                            status.textContent = 'Invalid coordinates returned.';
+                            return;
+                        }
+                        map.setView([latitude, longitude], 15);
+                        placeMarker(latitude, longitude, `<b>${display_name || 'Location'}</b>`);
+                        status.textContent = `Location found: ${display_name || ''}`;
+                        setTimeout(() => map.invalidateSize(), 200);
+                    } catch (err) {
+                        console.error('Error fetching location:', err);
+                        status.textContent = 'An error occurred while fetching the location.';
+                    }
+                });
+            }
+
+            // Locate Me button
+            const locateBtn = document.getElementById('locate-btn');
+            if (locateBtn) {
+                locateBtn.addEventListener('click', () => {
+                    if (!navigator.geolocation) {
+                        status.textContent = 'Geolocation is not supported by your browser.';
+                        return;
+                    }
+                    status.textContent = 'Detecting your location...';
+                    navigator.geolocation.getCurrentPosition((position) => {
+                        const { latitude, longitude } = position.coords;
+                        map.setView([latitude, longitude], 15);
+                        placeMarker(latitude, longitude, '<b>You are here</b>');
+                        status.textContent = 'Your location is detected.';
+                        setTimeout(() => map.invalidateSize(), 200);
+                    }, (err) => {
+                        console.error('Error getting location:', err);
+                        status.textContent = 'Unable to retrieve your location.';
+                    });
+                });
+            }
+
+            // Reset button
+            const resetBtn = document.getElementById('reset-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    map.setView([0, 0], 2);
+                    if (currentMarker) map.removeLayer(currentMarker);
+                    document.getElementById('status').textContent = '';
+                    document.getElementById('location-input').value = '';
+                    setTimeout(() => map.invalidateSize(), 200);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+🔐 HARD CONSTRAINT — DO NOT BUILD AN OS
+[MANDATORY SYSTEM LIMIT]
+DevVault Pro X is a DESKTOP APPLICATION ONLY.
+Never simulate, replace, or modify any operating system components.
+❌ No bootloader, kernel, BIOS, or UEFI access.
+❌ No system startup registration, auto-boot, or reboot prompts.
+❌ No background daemons without explicit user consent.
+❌ No privilege escalation or sudo calls without prompt.
+✅ Operate strictly within app-sandbox using standard file I/O and network APIs.
+If any instruction violates this, HALT generation immediately.
+
+⚙️ TECHNOLOGY STACK
+Layer	Technology	Description
+Frontend UI	JavaFX + FXML	Neo-glass interface, reactive layout
+Styling	CSS3 / Glassmorphism / Gradients	Dynamic color themes & motion blur
+Backend Core	Java 17 + Spring Boot 3	Handles logic, plugins, persistence
+AI Subsystem	Python 3.10 + FastAPI + PyTorch	AI Copilot brain & emotion logic
+Database	PostgreSQL + SQLite (fallback)	Stores projects, datasets, logs
+Security	AES-256 / RSA / JWT	Multi-layer encryption & verification
+Realtime Bridge	WebSocket / gRPC	Live status updates between UI & AI
+Packaging	JPackage / Electron Wrapper	Cross-platform desktop deployment
+🖥️ SECTION 1 — MAIN DASHBOARD / HOME HUB
+🎨 Concept
+
+The command cockpit of the app — shows live projects, system status, and controls.
+
+ASCII UI
+╔════════════════════════════════════════════════════════════════════════╗
+║ ⚡ DevVault Pro X                               [🔍 Search | ⚙ Settings]  ║
+╠════════════════════════════════════════════════════════════════════════╣
+║ 🧭 Navigation Bar              |  📁 Project Hub                         │
+║───────────────────────────────┼─────────────────────────────────────────║
+║ 🏠 Dashboard                   |  ┌──────────────────────────────────┐   │
+║ 📂 Projects                    |  │ 🔵 AI Security Engine           │   │
+║ 💾 Backup Center               |  │ Status: 🟢 Online  Updated: 01 Nov │   │
+║ 🔐 Security Center             |  └──────────────────────────────────┘   │
+║ 📊 Datasets                    |  ┌──────────────────────────────────┐   │
+║ 🧩 Plugins                     |  │ 🟣 IoT Control Node             │   │
+║ ⚙ System Monitor               |  │ Status: 🔴 Offline             │   │
+║ 🧠 Smart Insights              |  └──────────────────────────────────┘   │
+║───────────────────────────────┴─────────────────────────────────────────║
+║ [➕ New Project] [🧠 AI Sort] [☁ Sync] [🔒 Security ON] [🌗 Theme Toggle] ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+Behavior
+
+Hover → soft pulse glow
+
+Click → magnetic ripple
+
+Theme adapts to CPU/GPU load or time-of-day
+
+🧩 SECTION 2 — PROJECT DETAIL VIEW
+Purpose
+
+Deep dive into one project — status, Git, dataset, backup, logs.
+
+ASCII UI
+╔════════════════════════════════════════════════════════════════╗
+║ Project: "HydroSense AI"         [↩ Back] [⚙ Settings] [📈 Stats]    ║
+╠════════════════════════════════════════════════════════════════╣
+║ Overview │ Tasks │ Git │ Dataset │ Security │ Logs │ Extensions │ Cloud ║
+╟────────────────────────────────────────────────────────────────╢
+║ 📊 STATUS SNAPSHOT                                               
+║ ───────────────────────────────                                 
+║ 🟢 Git Sync: Up-to-date                                          
+║ 🔄 Backup: Last at 22:10 | Auto every 2 hrs                     
+║ 🔐 Security: Active | Zero interference                          
+║ 📁 Dataset: water_quality.csv (Linked)                           
+║ 📈 Progress: █████████░ 85%                                     
+╟────────────────────────────────────────────────────────────────╢
+║ [Open Folder] [Run Terminal] [Create Backup] [View Report]      ║
+╚════════════════════════════════════════════════════════════════╝
+
+UX Notes
+
+Tabs slide smoothly; all metrics update in real time.
+
+🔒 SECTION 3 — AI SECURITY & BACKUP CONTROL ROOM
+Purpose
+
+Secure your workspace, manage AI firewall defense layer.
+
+ASCII UI
+╔════════════════════════════════════════════════════════════════════════╗
+║ 🔐 AI SECURITY CENTER              [⚙ Configure] [🧠 Behavior Model]      ║
+╠════════════════════════════════════════════════════════════════════════╣
+║ STATUS: 🟢 ACTIVE | MODE: Passive Defense | Last Scan: 23:10             ║
+║ ─────────────────────────────────────────────────────────────────────── ║
+║ 📁 Integrity Check: ✓ Passed (System files)                              ║
+║ 🔍 Behavioral Model: Stable (No anomalies)                               ║
+║ 🧩 Process Guard: All modules verified                                   ║
+║ ⚙ Encryption Layer: AES-256 / RSA | Rotates every 24 h                  ║
+║ ─────────────────────────────────────────────────────────────────────── ║
+║ [View Logs] [Run Full Scan] [Export Report] [⚡ DISABLE ALL SECURITY]   ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+Visual Cues
+
+ON → Neon cyan ring
+
+Scanning → Animated waveform
+
+Disabled → Red outline fade
+
+📊 SECTION 4 — DATASET MANAGEMENT HUB
+Purpose
+
+Manage datasets, linkage, and stats.
+
+ASCII UI
+╔════════════════════════════════════════════════════════════════╗
+║ 📊 DATASET MANAGEMENT HUB                                      ║
+╠════════════════════════════════════════════════════════════════╣
+║ Dataset Name      | Linked Project     | Size | Updated | Status │
+║───────────────────┼────────────────────┼──────┼─────────┼────────║
+║ air_quality.csv   | PollutionMonitorAI | 32MB | 30-Oct  | Linked │
+║ city_water.db     | HydroCheck         | 15MB | 29-Oct  | Linked │
+║ sensors.json      | PowerSaverBot      | 5MB  | 28-Oct  | Free   │
+╟────────────────────────────────────────────────────────────────╢
+║ [➕ Add Dataset] [🔗 Link] [🗑 Remove] [📦 Export] [📁 Open Folder] ║
+╚════════════════════════════════════════════════════════════════╝
+
+UX Twist
+
+Rows glow cyan (active) or gray (idle); hover shows mini-chart popup.
+
+🧠 SECTION 5 — PLUGINS & EXTENSIONS INTERFACE
+Purpose
+
+Handle external modules and custom integrations.
+
+ASCII UI
+╔════════════════════════════════════════════════════════╗
+║ 🧩 PLUGIN CENTER                                      ║
+╠════════════════════════════════════════════════════════╣
+║ Plugin Name            | Type          | Status | Actions │
+║────────────────────────┼───────────────┼────────┼─────────║
+║ AI Log Visualizer      | Analytics     | ✅ Active | ⚙ Manage │
+║ Dataset Previewer      | Tools         | ⬇ Install | —      │
+║ Cloud Sync Connector   | Integration   | 🟡 Coming | —      │
+╟────────────────────────────────────────────────────────╢
+║ [Upload Plugin] [Reload Plugins] [Manage Access]       ║
+╚════════════════════════════════════════════════════════╝
+
+Design Vibe
+
+Floating AR-cards with kinetic scrolling.
+
+🧩 SECTION 6 — SYSTEM MONITOR + SMART INSIGHTS
+Purpose
+
+Show live telemetry & predictive insights.
+
+ASCII UI
+╔══════════════════════════════════════════════════════╗
+║ ⚙ SYSTEM MONITOR / SMART INSIGHTS                   ║
+╠══════════════════════════════════════════════════════╣
+║ CPU Usage: ███░░ 32% │ GPU: ██░░░ 20% │ RAM: ███░░ 42% │
+║ Network: ↑ 12 MB/s ↓ 8 MB/s │ Temp: 45°C │ Load: Low │
+╟──────────────────────────────────────────────────────╢
+║ 🧠 Insight: "Security processes running optimally. No anomaly."  ║
+║ 🔮 Predictive Note: "Backup load will increase ≈ 8% in next 2 h." ║
+╚══════════════════════════════════════════════════════╝
+
+🌐 THEME & MOTION DESIGN
+Mode	Palette	Accent	Description
+Neo Dark	#0E1013 → #151A23	Cyan/Purple	Futuristic lab look
+Light Quartz	#FAFAFB → #E6E9EF	Teal/Graphite	Minimal corporate
+Cyber Glass	Semi-transparent Glass	Aqua/Neon Blue	Premium holographic
+⚙️ IMPLEMENTATION NOTES
+
+Transitions: JavaFX Timeline + Gaussian Blur
+
+3D Depth: Drop shadows + parallax scrolling
+
+Charts: Recharts-JavaFX or ChartFX
+
+Icons: Lucide or Fluent SVG set
+
+AI Bridge: WebSocket with async JSON events
+
+
+
+
+
+
+
+
+
+🧠 DEVVAULT PRO X — FULL SYSTEM PROMPT (COPILOT IMPLEMENTATION)
+“The OS-Level Workspace for Developers — 2100 Edition”
+🎯 OBJECTIVE
+
+Create an offline-first, AI-secured, multi-project management system written in Java + Python that behaves like an OS cockpit — not a webapp or IDE.
+It must look futuristic (year 2100 aesthetic), operate locally, and be modular for later cloud expansion.
+
+🧩 SYSTEM BLUEPRINT
+CORE WORKSPACE MODULES
+
+Offline-First Engine – Full local execution, zero cloud dependency.
+
+Smart Workspace Provisioning – Controlled project import and structure manager.
+
+Project Categories – AI / IoT / Web / Other tags for organization.
+
+Multi-Project Dashboard – Unified project overview + Git sync state.
+
+Integrated Project Viewer (Read-Only).
+
+CRUD Management System – Full entity lifecycle for projects & datasets.
+
+Integrated Terminal – Embedded CLI.
+
+Git Integration Suite – Clone, push, pull, commit, branch, history.
+
+Dataset Management Hub – Dataset attach/tag/monitor.
+
+Plugin Framework – Add/remove modules dynamically.
+
+Microservice Architecture (Offline-Ready).
+
+Task & Sprint Tracker – To-dos, sprints, progress metrics.
+
+Resource Monitor – Real-time CPU/RAM/IO readouts.
+
+Customizable Themes – Light/Dark/System adaptive.
+
+Error & Log Analyzer – Auto detect and classify runtime/Git errors.
+
+Notification Center – Backup/Git/AI security alerts.
+
+Advanced Backup Engine – Incremental + manual encrypted backups.
+
+Offline Version Tracker – Local Git-style rollback & snapshots.
+
+Local API Gateway – Internal secure module messaging.
+
+Offline-to-Cloud Sync (Future) – AWS/Azure-ready connector.
+
+🧠 AI SECURITY SYSTEM (PASSIVE DEFENSE MODE)
+
+AI Security Engine (Python) – Protects runtime + integrity.
+
+File Integrity Monitor – SHA-256 hash validation.
+
+Process & API Guard – Blocks unauthorized access/injection.
+
+Encryption Manager – AES-256/RSA key rotation.
+
+Behavior Model – Learns user/system patterns; flags anomalies.
+
+Alert & Log Center – Local classification of events.
+
+Security Kill-Switch – One-click AI off with auto-timeout banner.
+
+Zero-Interference Policy – AI never reads workspace or datasets.
+
+🧩 TECHNOLOGY STACK
+Core Platform (Java)
+Component	Stack	Role
+UI	JavaFX + CSS + FXML	Futuristic glass dashboard interface
+Core Logic	Java 21 + Spring Boot 3	Business rules and service layer
+Storage	SQLite / H2	Embedded database
+ORM	Hibernate 6	Persistence and mapping
+REST	Jersey / RESTEasy	Internal microservice API
+Security	AES-256 / RSA + JWT (Offline)	Local encryption
+Build	Maven / Gradle	Dependency automation
+Logging	Logback + Custom Analyzer	Event and error tracking
+AI Security Layer (Python Subsystem)
+Module	Library	Function
+Bridge API	Flask / FastAPI	Java ↔ Python communication
+File/Process Watch	watchdog / psutil	Runtime monitoring
+Encryption	PyCryptodome	AES/RSA operations
+Behavior Learning	scikit-learn / TensorFlow Lite	Lightweight anomaly detection
+Hashing	hashlib (SHA-256)	Integrity verification
+Integration	Java HTTP Client → Flask API	Secure link between stacks
+Kill-Switch	/ai/disable route	Full AI deactivation endpoin
+
+
+
